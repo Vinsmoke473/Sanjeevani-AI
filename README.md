@@ -1,46 +1,65 @@
-# Sanjeevani AI – AI Powered First Aid Emergency Guide
+# Sanjeevani AI
 
-## Introduction & Objectives
-**Sanjeevani AI** is an offline-capable Android application built with Kotlin, Firebase, and Google Gemini API to provide rapid, medically guided first-aid for rural and low-connectivity communities. It targets critical scenarios—such as snake bites, burns, choking, and heart attacks—during the vital first few minutes of an emergency. 
+An Android first-aid guide for medical emergencies, built for quick use
+under stress: large, high-visibility tiles, step-by-step instructions,
+and text-to-speech so the guidance can be listened to hands-free.
 
-## Key Features
-* **Emergency Categories & UI:** Large, high-visibility tiles on a red-and-white theme allow quick selection of conditions like fractures, bleeding, or electric shocks.
-* **Step-by-Step Guidance:** Offers symptom breakdowns, dos and don'ts, and safety precautions.
-* **Text-to-Speech (TTS) Audio Mode:** Reads instructions aloud so users can keep their hands and focus on the patient.
-* **Offline Functionality:** Stores essential guides, images, and illustrations locally.
-* **Hospital Finder:** Simulated local directory providing nearby facility names, contact numbers, and distances.
-* **Gemini AI Integration:** Simplifies complex medical jargon (e.g., translating *"Immobilize the affected limb"* to *"Do not move the injured body part"*).
+The app covers **9+ emergency scenarios**, including snake bite, choking, burns,
+heart attack, fracture, electric shock, severe bleeding, high fever,
+heat stroke, and poisoning — with content in **English and Kannada**,
+aimed at rural and low-connectivity communities where the first few
+minutes matter and help may be far away.
 
-## Tech Stack & Architecture
-* **Language & IDE:** Kotlin, Android Studio (XML Layouts, RecyclerView, ViewPager2)
-* **Backend:** Firebase Authentication & Firestore
-* **AI & Voice:** Google Gemini API, Android Text-to-Speech API
-* **Version Control:** GitHub
+> This app provides general first-aid information only. It is not a
+> substitute for professional medical care — in an emergency, call your
+> local emergency number.
 
-### Project Structure
+## Features
+
+- Emergency category tiles for fast selection
+- Step-by-step guidance per scenario, with do's and don'ts
+- Bilingual content: English and Kannada
+- Text-to-speech playback of instructions (Android TTS)
+- Works fully offline — all guidance is stored in the app; no account,
+  no network needed
+
+## Tech stack
+
+- **Language/UI:** Kotlin, Jetpack Compose, Material 3
+- **Voice:** Android Text-to-Speech API
+- **Data:** Local repository (`EmergencyRepository`) with structured
+  models (`EmergencyModels`) — no backend
+
+## Project structure
+
+The Android project lives in the `Pratham-Chikitse-2.0-main/` folder.
+
 ```text
-Sanjeevani-AI/
- ├── app/src/{java, res/drawable, res/layout, AndroidManifest.xml, google-services.json}
- ├── gradle/
- ├── build.gradle.kts
- ├── settings.gradle.kts
- └── README.md
+Pratham-Chikitse-2.0-main/app/src/main/java/com/example/pratham_chikitse/
+├── MainActivity.kt
+├── data/        # EmergencyModels, EmergencyRepository (emergency scenarios)
+├── tts/         # TTSManager — text-to-speech wrapper
+└── ui/          # EmergencyScreens, theme
 ```
 
-## Setup Instructions
-1. **Firebase:** Create a project, enable Email/Password auth and Firestore, and place your `google-services.json` inside `app/`.
-2. **Gemini API:** Insert your key into the configuration file:
-   ```kotlin
-   GeminiService("YOUR_GEMINI_API_KEY_HERE")
-   ```
+## Running it
 
-## Impact & Roadmap
-* **Target Audience:** Villages, schools, local clinics, parents, and community health workers.
-* **Future Goals:** Real GPS integration, live ambulance tracking, video tutorials, multilingual support, and SOS cloud sync.
+1. Open `Pratham-Chikitse-2.0-main/` in Android Studio.
+2. Run on an emulator or device. No API keys or backend setup needed.
 
-## Developed For
-MindMatrix VTU Internship Program  
-*Android App Development using GenAI*
+## Honest limitations
+
+- Guidance content is static and written for general first aid; it has
+  not been clinically reviewed.
+- No hospital finder, GPS, or ambulance integration — those are future
+  ideas, not built features.
+- Only template tests are included so far.
+
+## Background
+
+Built during the MindMatrix VTU Internship Program
+(Android App Development using Generative AI).
 
 ## Author
-**K L Nithin**
+
+K L Nithin — [github.com/Vinsmoke473](https://github.com/Vinsmoke473)
